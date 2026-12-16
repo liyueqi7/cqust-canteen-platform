@@ -20,8 +20,8 @@
     <a class="brand" href="#/" id="brandLink">
       <span class="brand-logo">🍚</span>
       <span class="brand-text">
-        <strong>重庆科技大学食堂服务平台</strong>
-        <small>CQUST Canteen Service Platform</small>
+        <strong id="brandTitle">重庆科技大学食堂服务平台</strong>
+        <small id="brandSub">CQUST Canteen Service Platform</small>
       </span>
     </a>
     <nav class="main-nav" id="mainNav">
@@ -37,6 +37,7 @@
       <a href="#services">便民服务</a>
     </nav>
     <div class="header-tools">
+      <a class="dash-entry" href="dashboard.html" title="全市高校智慧餐饮协同指挥中心">🛰 城市大屏</a>
       <span class="user-chip" id="userArea" hidden>
         <span class="avatar">👤</span><span class="nick" id="userNick"></span>
         <button class="logout" id="btnLogout">退出</button>
@@ -252,7 +253,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>🍚 重庆科技大学食堂服务平台 · 服务全校师生「干饭」事业</p>
+  <p id="footerLine">🍚 重庆科技大学食堂服务平台 · 服务全校师生「干饭」事业</p>
   <p>菜品价格以窗口实际售卖为准 · 评价内容来自同学们的真实反馈</p>
 </footer>
 
@@ -384,7 +385,7 @@
     <div class="pay-merchant">
       <span class="pm-logo">🍚</span>
       <div class="pm-info">
-        <small>重庆科技大学食堂服务平台</small>
+        <small id="payBrand">重庆科技大学食堂服务平台</small>
         <b id="payShop"></b>
       </div>
       <b class="pm-amount" id="payAmount"></b>
@@ -456,6 +457,8 @@
 <div id="toast"></div>
 
 <script src="data.js"></script>
+<script src="js/school-data.js"></script>
+<script src="js/school-theme.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
