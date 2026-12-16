@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>重庆市高校智慧餐饮协同指挥中心</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+<div class="screen" id="screen">
+
+  <!-- ================= 顶部指挥栏 ================= -->
+  <header class="dash-header">
+    <div class="dh-side dh-left">
+      <span class="dh-status"><i class="dot"></i>高校后勤专网 · 在线</span>
+      <span class="dh-weather">重庆 · 多云 18℃ · 微风</span>
+      <span class="dh-holiday" id="holidayTip">距离元旦还有 53 天</span>
+      <span class="dh-sub">CHONGQING UNIVERSITY CATERING NETWORK</span>
+    </div>
+
+    <div class="dh-title">
+      <h1>重庆市高校智慧餐饮协同指挥中心</h1>
+      <p>全市高校食堂 · 跨校协同 · 食安共治 · 不覆盖社会餐饮</p>
+    </div>
+
+    <div class="dh-side dh-right">
+      <div class="dh-clock">
+        <b id="dashTime">10:28:39</b>
+        <span id="dashDate">2026-11-07 周五</span>
+        <span class="dh-update"><i id="lastUpdate">最后更新 10:28:39</i><em id="autoState">自动刷新 30s</em><button class="rf-btn" id="refreshBtn" title="立即刷新" type="button">⟳</button></span>
+      </div>
+      <a class="dh-link" href="index.html" title="进入重庆科技大学单校点餐系统">进入单校系统 ↗</a>
+    </div>
+  </header>
+
+  <!-- ================= KPI 数据条 ================= -->
+  <div class="dash-kpis" id="dashKpis">
+    <div class="kpi">
+      <span class="kpi-ico">🏫</span>
+      <div class="kpi-main"><b id="kpiSchools">0</b><i>所</i></div>
+      <span class="kpi-label">接入高校<em>全市 50 所</em></span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-ico">🍚</span>
+      <div class="kpi-main"><b id="kpiCanteens">0</b><i>个</i></div>
+      <span class="kpi-label">在线食堂<em>明厨亮灶全覆盖</em></span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-ico">🧾</span>
+      <div class="kpi-main"><b id="kpiOrders">0</b><i>单</i></div>
+      <span class="kpi-label">今日订单<em class="up">▲ 8.4%</em></span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-ico">💳</span>
+      <div class="kpi-main"><b id="kpiCross">0</b><i>万元</i></div>
+      <span class="kpi-label">跨校消费<em class="up">▲ 12.6%</em></span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-ico">🛡️</span>
+      <div class="kpi-main"><b id="kpiSafety">0</b><i>%</i></div>
+      <span class="kpi-label">食安在线率<em>AI 巡检 24h</em></span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-ico">🚚</span>
+      <div class="kpi-main"><b id="kpiCold">0</b><i>辆</i></div>
+      <span class="kpi-label">冷链在线<em>37 辆调度中</em></span>
+    </div>
+  </div>
+
+  <!-- ================= 主内容 ================= -->
+  <main class="dash-main">
+
+    <!-- ========== 左列 ========== -->
+    <aside class="col col-left">
+      <section class="panel">
+        <header class="panel-head">
+          <h2>跨校消费互通</h2>
+          <span class="tag" id="crossTag">全市一卡通</span>
+        </header>
+        <div class="panel-body">
+          <div class="cross-total">
+            <small>今日跨校消费总额</small>
+            <div><b id="crossTotal">¥1,286,430</b><i class="up">▲ 12.6%</i></div>
+          </div>
+          <div class="mini-stats">
+            <div><b id="crossOrders">86,214</b><span>跨校交易笔数</span></div>
+            <div><b id="crossSchools">46</b><span id="crossSchoolsLabel">覆盖高校</span></div>
+            <div><b id="crossRate">92.6%</b><span id="crossRateLabel">一卡通互通率</span></div>
+          </div>
+          <div class="sub-title"><span id="crossTrendTitle">24 小时跨校消费走势</span><em>单位：万元</em></div>
+          <div id="crossTrend" class="chart chart-trend"></div>
+          <div class="sub-title"><span id="routeTitle">今日跨校消费 TOP 路线</span><em>A 校学生 → B 校食堂</em></div>
+          <div id="routeRank" class="chart chart-routes"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header class="panel-head">
+          <h2>食材物资调度网络</h2>
+          <span class="tag warn">3 条预警</span>
+        </header>
+        <div class="panel-body">
+          <div class="inv-summary">
+            <div><b>1,286</b><span>全市中心库（吨）</span></div>
+            <div><b>37</b><span>冷链车在线</span></div>
+            <div><b>98.2%</b><span>全程温控达标</span></div>
+          </div>
+          <div class="sub-title"><span>重点物资库存可支撑天数</span><em>阈值 2 天</em></div>
+          <div class="inv-list" id="invList"></div>
+          <div class="inv-foot">
+            <span class="pulse-dot"></span>
+            江津中心库 → 大学城园区 · 调拨中 <b>26.4 吨</b>
+            <i id="invCar">渝A·C7216</i>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ========== 中列：3D 地图 ========== -->
+    <section class="col col-center">
+      <div class="map-panel" id="mapPanel">
+        <div class="map-toolbar">
+          <div class="crumb" id="crumb">
+            <span class="crumb-item" data-view="city">全市视图</span>
+            <span class="crumb-sep" hidden>›</span>
+            <span class="crumb-item current" id="crumbZone">大学城高教园区</span>
+          </div>
+          <div class="focus-chip" id="focusChip" hidden>
+            <span>联动筛选 · <b id="focusName"></b></span>
+            <button id="focusClear" type="button" aria-label="取消联动筛选">✕</button>
+          </div>
+          <div class="view-switch">
+            <span class="engine-badge" id="engineBadge">AMAP 3D</span>
+            <button class="on" data-view="city">全市</button>
+            <button data-view="utown">大学城</button>
+            <button data-view="reset" title="重置视角">⟲</button>
+          </div>
+        </div>
+
+        <div class="map-stage">
+          <div class="map-grid-floor"></div>
+          <div class="map-glow"></div>
+          <div id="mapChart" class="map-chart"></div>
+          <div class="map-vignette"></div>
+          <div class="map-scanline"></div>
+          <div class="map-flash" id="mapFlash"></div>
+
+          <div class="map-legend">
+            <span><i class="lg normal"></i>运行正常</span>
+            <span><i class="lg warn"></i>库存/AI 预警</span>
+            <span><i class="lg error"></i>冷链/食安异常</span>
+            <span><i class="lg line"></i>跨校消费航线</span>
+          </div>
+
+          <div class="map-hud">
+            <div class="hud-cell"><b id="mapPoints">0</b><span>高校点位</span></div>
+            <div class="hud-cell"><b id="mapOnline">0</b><span>在线食堂</span></div>
+            <div class="hud-cell"><b id="mapAlerts">3</b><span>待处置告警</span></div>
+          </div>
+
+          <div class="map-tip">点击雷达点位联动筛选左侧数据 · 浮窗可查看该校详情</div>
+          <div class="map-roam" id="mapRoamTip">点击地图后启用缩放 / 旋转</div>
+
+          <div class="map-pop" id="mapPop" hidden>
+            <button class="mp-close" id="mapPopClose" type="button" aria-label="关闭">✕</button>
+            <div class="mp-head"><b id="mpName"></b><span id="mpStatus"></span></div>
+            <p class="mp-meta" id="mpMeta"></p>
+            <div class="mp-anomaly" id="mpAnomaly" hidden>
+              <b>异常指标</b>
+              <ul id="mpAnomalyList"></ul>
+            </div>
+            <div class="mp-stats" id="mpStats"></div>
+            <button class="mp-detail" id="mapPopDetail" type="button">查看该校详情 ›</button>
+          </div>
+
+          <div class="map-error" id="mapError" hidden>
+            <b>高德地图 SDK 未加载</b>
+            <p>请在 dashboard.html 中替换 YOUR_AMAP_KEY 和 YOUR_SECURITY_CODE 为你在高德开放平台申请的 Web 端 Key 与安全密钥。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-bottom">
+        <section class="panel">
+          <header class="panel-head">
+            <h2>今日全市高校最受欢迎菜品 TOP10</h2>
+            <span class="tag live">实时</span>
+          </header>
+          <div id="dishRank" class="chart chart-dish"></div>
+        </section>
+
+        <section class="panel">
+          <header class="panel-head">
+            <h2>光盘行动 · 高校榜单</h2>
+            <span class="tag">今日</span>
+          </header>
+          <div class="plate-list" id="plateList"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ========== 右列 ========== -->
+    <aside class="col col-right">
+      <section class="panel">
+        <header class="panel-head">
+          <h2>食安监控矩阵</h2>
+          <span class="tag live">LIVE · 明厨亮灶</span>
+        </header>
+        <div class="cam-grid" id="camGrid"></div>
+        <div class="cam-foot">
+          <span class="pulse-dot"></span>
+          AI 视觉巡检中 · 流媒体模拟接入 · 点击放大
+        </div>
+      </section>
+
+      <section class="panel panel-grow">
+        <header class="panel-head">
+          <h2>全市协同告警</h2>
+          <span class="tag warn" id="alertTag">实时处置</span>
+        </header>
+        <div class="alert-list" id="alertList"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ================= 底部通报 ================= -->
+  <footer class="dash-footer">
+    <span class="ticker-label">全市通报</span>
+    <div class="ticker-view">
+      <div class="ticker-track">
+        <span id="tickerText"></span>
+      </div>
+    </div>
+    <span class="ticker-meta">数据每 30 秒同步 · DEMO</span>
+  </footer>
+</div>
+
+<!-- ================= 单店 / 单校 详情抽屉 ================= -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-mask" id="drawerMask"></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true">
+    <button class="drawer-close" id="drawerClose" aria-label="关闭">✕</button>
+    <div class="dw-scroll" id="dwBody"></div>
+    <div class="dw-actions" id="dwActions"></div>
+  </aside>
+</div>
+
+<!-- ================= 监控放大弹窗 ================= -->
+<div class="cam-modal" id="camModal" hidden>
+  <div class="cam-modal-mask" id="camModalMask"></div>
+  <div class="cam-modal-box">
+    <button class="cam-modal-close" id="camModalClose" aria-label="关闭">✕</button>
+    <div class="cam-modal-player" id="camModalPlayer"></div>
+    <div class="cam-modal-hud">
+      <span class="cam-live" id="camModalLive">● LIVE</span>
+      <b id="camModalTitle"></b>
+      <i id="camModalMeta"></i>
+      <span class="cam-modal-stats" id="camModalStats"></span>
+    </div>
+    <div class="cam-modal-bar">
+      <button class="cam-modal-btn" id="camReplay" type="button">⏱ 回放</button>
+      <button class="cam-modal-btn" id="camSwitch" type="button">⇄ 切换机位</button>
+      <button class="cam-modal-btn" id="camFull" type="button">⛶ 全屏</button>
+      <button class="cam-modal-btn" id="camRetry" type="button">⟳ 重新连接</button>
+    </div>
+    <div class="cam-modal-corner tl"></div><div class="cam-modal-corner tr"></div>
+    <div class="cam-modal-corner bl"></div><div class="cam-modal-corner br"></div>
+  </div>
+</div>
+
+  <!-- ================= 食材溯源弹窗 ================= -->
+  <div class="trace-modal" id="traceModal" hidden>
+    <div class="trace-mask" id="traceMask"></div>
+    <div class="trace-box">
+      <button class="trace-close" id="traceClose" type="button" aria-label="关闭">✕</button>
+      <div class="trace-head"><b>食材溯源</b><span id="traceSub"></span></div>
+      <div class="trace-body">
+        <div class="trace-qr" id="traceQr"></div>
+        <div class="trace-info">
+          <div><small>食材</small><b id="traceFood">鲜猪肉</b></div>
+          <div><small>批次</small><b id="traceBatch">CQ-20261109-0831</b></div>
+          <div><small>产地</small><b id="traceOrigin">江津区 · 双福农产品中心</b></div>
+          <div><small>检测</small><b class="ok">农残 / 兽残 合格</b></div>
+        </div>
+      </div>
+      <p class="trace-tip">扫描档口二维码可查看完整溯源链路（演示数据）</p>
+    </div>
+  </div>
+
+  <div class="dash-toast" id="dashToast" hidden></div>
+
+<!-- 高德地图安全密钥配置（2021-12-02 之后申请的 Key 必填） -->
+<script type="text/javascript">
+  window._AMapSecurityConfig = {
+    securityJsCode: '9a3567b2944f3ebd8c15f9890ddb6358'
+  };
+</script>
+<!-- 高德地图 JS API 2.0（替换 YOUR_AMAP_KEY 为你申请的 Web 端 Key） -->
+<script src="https://webapi.amap.com/maps?v=2.0&key=3081f55bb30ee6ded5414d506672e261&plugin=AMap.Buildings"></script>
+<script src="https://webapi.amap.com/loca?key=3081f55bb30ee6ded5414d506672e261&v=2.0.0"></script>
+
+<script src="js/vendor/echarts.min.js"></script>
+<script src="js/vendor/qrcode.min.js"></script>
+<script src="data/chongqing-geo.js"></script>
+<script src="js/bigscreen-data.js"></script>
+<script src="js/amap-map.js"></script>
+<script src="js/cam-player.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
